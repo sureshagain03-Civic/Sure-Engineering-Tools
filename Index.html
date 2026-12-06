@@ -1,0 +1,47 @@
+\<!DOCTYPE html>
+
+\<html> \<head>     \<title>Construction Cost Calculator\</title>     \<meta name="viewport" content="width=device-width, initial-scale=1">     \<style>         body {             font-family: Arial, sans-serif;             background: #f2f4f7;             padding: 20px;         }         .container {             max-width: 450px;             margin: auto;             background: white;             padding: 25px;             border-radius: 12px;         }         h2 { text-align: center; color: #174a75; }         label { display: block; margin-top: 15px; }         input {             width: 100%;             padding: 10px;             margin-top: 5px;             box-sizing: border-box;         }         button {             width: 100%;             margin-top: 20px;             padding: 12px;             background: #174a75;             color: white;             border: none;             border-radius: 6px;             cursor: pointer;         }         #result {             margin-top: 20px;             font-weight: bold;             line-height: 1.8;         }     \</style> \</head> \<body>
+
+\<div class="container">     \<h2>Construction Cost Calculator\</h2>
+
+```
+<label>Building Area (sq.ft.)</label>
+<input type="number" id="area" placeholder="Enter building area">
+
+<label>Number of Floors</label>
+<input type="number" id="floors" placeholder="Enter floors">
+
+<label>Construction Rate (NPR/sq.ft.)</label>
+<input type="number" id="rate" value="3500">
+
+<button onclick="calculate()">Calculate Cost</button>
+
+<div id="result"></div>
+```
+
+\</div>
+
+\<script>
+function calculate() {
+&#x20;   let area = Number(document.getElementById("area").value);
+&#x20;   let floors = Number(document.getElementById("floors").value);
+&#x20;   let rate = Number(document.getElementById("rate").value);
+
+&#x20;   if (area <= 0 || floors <= 0 || rate <= 0) {
+&#x20;       document.getElementById("result").innerHTML =
+&#x20;           "Please enter valid positive values.";
+&#x20;       return;
+&#x20;   }
+
+&#x20;   let totalArea = area \* floors;
+&#x20;   let cost = totalArea \* rate;
+
+&#x20;   document.getElementById("result").innerHTML =
+&#x20;       "Total Built-up Area: " + totalArea.toLocaleString() +
+&#x20;       " sq.ft.\<br>Estimated Construction Cost: NPR " +
+&#x20;       cost.toLocaleString("en-IN");
+}
+\</script>
+
+\</body>
+\</html>
